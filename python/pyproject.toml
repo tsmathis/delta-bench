@@ -1,0 +1,9 @@
+[project]
+name = "delta-python"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "deltalake>=1.1.0",
+    "pyarrow==20.0.0",
+    "s3fs>=2025.7.0",
+]
