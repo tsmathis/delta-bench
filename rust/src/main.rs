@@ -1,4 +1,5 @@
 use datafusion::error::Result;
+use datafusion::prelude::*;
 use deltalake::open_table_with_storage_options;
 use deltalake::{
     datafusion::prelude::SessionContext,
@@ -7,6 +8,7 @@ use deltalake::{
 use std::collections::HashMap;
 use std::env::args;
 use std::sync::Arc;
+
 
 /*
 Tables:
@@ -66,6 +68,7 @@ const BATCH_ID_QUERY: &str = r#"
     WHERE  batch_id='gnome_r2scan_statics';
 "#;
 
+// #[tokio::main(flavor = "multi_thread", worker_threads = 15)]
 #[tokio::main]
 async fn main() -> Result<()> {
     let table_name = args().nth(1).expect("No table name provided");
@@ -79,8 +82,10 @@ async fn main() -> Result<()> {
 
     let region = "us-east-1";
     let bucket_name = "materialsproject-deltalake";
+    // let config = SessionConfig::new().with_target_partitions(16);
+    // let ctx = SessionContext::new_with_config(config);
+    let ctx = SessionContext::new()
 
-    let ctx = SessionContext::new();
     deltalake::aws::register_handlers(None);
 
     let path = format!("s3://{bucket_name}/parsed/{table_name}/");
