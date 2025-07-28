@@ -9,7 +9,6 @@ use std::collections::HashMap;
 use std::env::args;
 use std::sync::Arc;
 
-
 /*
 Tables:
     tasks
@@ -84,7 +83,7 @@ async fn main() -> Result<()> {
     let bucket_name = "materialsproject-deltalake";
     // let config = SessionConfig::new().with_target_partitions(16);
     // let ctx = SessionContext::new_with_config(config);
-    let ctx = SessionContext::new()
+    let ctx = SessionContext::new();
 
     deltalake::aws::register_handlers(None);
 

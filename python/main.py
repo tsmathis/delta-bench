@@ -2,7 +2,7 @@ import sys
 
 from deltalake import DeltaTable, QueryBuilder
 
-'''
+"""
 Tables:
     tasks
     tasks-1000-rg
@@ -16,7 +16,7 @@ Tables:
     tasks-fp-1000-rg
     tasks-fp-512
     tasks-fp-512-1000-rg
-'''
+"""
 
 formula_pretty_query = """
     SELECT batch_id
@@ -73,10 +73,12 @@ def main(table_name: str, query_type: str):
             raise Exception(f"No matching query for: {query_type}")
 
     path = f"s3a://materialsproject-deltalake/parsed/{table_name}/"
-    table = DeltaTable(path, storage_options={"AWS_SKIP_SIGNATURE": "true", "AWS_REGION": "us-east-1"})
+    table = DeltaTable(
+        path, storage_options={"AWS_SKIP_SIGNATURE": "true", "AWS_REGION": "us-east-1"}
+    )
     result = QueryBuilder().register("tasks", table).execute(query).read_all()
     # print(result.num_rows)
-    
+
 
 if __name__ == "__main__":
     main(sys.argv[1], sys.argv[2])
