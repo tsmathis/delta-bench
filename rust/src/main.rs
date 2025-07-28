@@ -67,8 +67,8 @@ const BATCH_ID_QUERY: &str = r#"
     WHERE  batch_id='gnome_r2scan_statics';
 "#;
 
-// #[tokio::main(flavor = "multi_thread", worker_threads = 15)]
-#[tokio::main]
+#[tokio::main(flavor = "multi_thread", worker_threads = 16)]
+// #[tokio::main]
 async fn main() -> Result<()> {
     let table_name = args().nth(1).expect("No table name provided");
     let query_type = args().nth(2).expect("No query type provided");
@@ -81,9 +81,9 @@ async fn main() -> Result<()> {
 
     let region = "us-east-1";
     let bucket_name = "materialsproject-deltalake";
-    // let config = SessionConfig::new().with_target_partitions(16);
-    // let ctx = SessionContext::new_with_config(config);
-    let ctx = SessionContext::new();
+    let config = SessionConfig::new().with_target_partitions(16);
+    let ctx = SessionContext::new_with_config(config);
+    // let ctx = SessionContext::new();
 
     deltalake::aws::register_handlers(None);
 
