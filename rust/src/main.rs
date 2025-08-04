@@ -72,6 +72,8 @@ const BATCH_ID_QUERY: &str = r#"
 async fn main() -> Result<()> {
     let table_name = args().nth(1).expect("No table name provided");
     let query_type = args().nth(2).expect("No query type provided");
+    let path = args().nth(3).expect("No table path provided");
+
     let query = match query_type.as_str() {
         "FORMULA" => FORMULA_PRETTY_QUERY,
         "CHEMSYS" => CHEMSYS_QUERY,
@@ -81,15 +83,20 @@ async fn main() -> Result<()> {
 
     let region = "us-east-1";
     let bucket_name = "materialsproject-deltalake";
-    let config = SessionConfig::new().with_target_partitions(16);
+    let config = SessionConfig::new().with_target_partitions(32);
     let ctx = SessionContext::new_with_config(config);
     // let ctx = SessionContext::new();
 
+    let tbl_path = match path.as_str() {
+        "s3" => format!("s3://{bucket_name}/parsed/{table_name}/"),
+        "local" => format!("/pscratch/sd/t/tsm/parsed-parquet-datasets/delta/{table_name}/"),
+        v => panic!("no matching path for : {}", v),
+    };
+
     deltalake::aws::register_handlers(None);
 
-    let path = format!("s3://{bucket_name}/parsed/{table_name}/");
     let delta_table = open_table_with_storage_options(
-        path,
+        tbl_path,
         HashMap::from([
             (String::from("AWS_REGION"), String::from(region)),
             (String::from("AWS_SKIP_SIGNATURE"), String::from("true")),

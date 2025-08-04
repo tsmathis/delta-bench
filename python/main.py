@@ -61,7 +61,7 @@ batch_id_query = """
 """
 
 
-def main(table_name: str, query_type: str):
+def main(table_name: str, query_type: str, path: str):
     match query_type:
         case "FORMULA":
             query = formula_pretty_query
@@ -72,13 +72,18 @@ def main(table_name: str, query_type: str):
         case _:
             raise Exception(f"No matching query for: {query_type}")
 
-    path = f"s3a://materialsproject-deltalake/parsed/{table_name}/"
+    match path:
+        case "s3":
+            tbl_path = f"s3a://materialsproject-deltalake/parsed/{table_name}/"
+        case "local":
+            tbl_path = f"/pscratch/sd/t/tsm/parsed-parquet-datasets/delta/{table_name}/"
+
     table = DeltaTable(
-        path, storage_options={"AWS_SKIP_SIGNATURE": "true", "AWS_REGION": "us-east-1"}
+        tbl_path, storage_options={"AWS_SKIP_SIGNATURE": "true", "AWS_REGION": "us-east-1"}
     )
     result = QueryBuilder().register("tasks", table).execute(query).read_all()
     # print(result.num_rows)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1], sys.argv[2], sys.argv[3])
