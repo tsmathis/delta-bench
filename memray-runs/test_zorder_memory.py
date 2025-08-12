@@ -3,6 +3,8 @@ import sys
 from deltalake import DeltaTable, WriterProperties
 
 
+# https://github.com/bloomberg/memray/issues/731 -> perlmutter filesystem + memray output headers
+
 def main(table):
     spill_size = 500 * 1024 * 1024 * 1024
     gb = 1024 * 1024 * 1024
