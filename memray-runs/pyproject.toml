@@ -1,0 +1,10 @@
+[project]
+name = "memray-runs"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.12"
+dependencies = [
+    "deltalake>=1.1.4",
+    "memray>=1.18.0",
+    "pyarrow>=21.0.0",
+]
