@@ -7688,6 +7688,75 @@ all of MD as it is not optimized for dense, information rich UIs.
           <section>
             <section>
               <div
+                class="jp-Cell jp-MarkdownCell jp-Notebook-cell"
+                id="cell-id=2a229990-79a7-4aeb-abf3-37b20914a328"
+              >
+                <div class="jp-Cell-inputWrapper" tabindex="0">
+                  <div
+                    class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser"
+                  ></div>
+                  <div class="jp-InputArea jp-Cell-inputArea">
+                    <div class="jp-InputPrompt jp-InputArea-prompt"></div>
+                    <div
+                      class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput"
+                      data-mime-type="text/markdown"
+                    >
+                      <h3 id="Code-specifics">
+                        Code specifics<a
+                          class="anchor-link"
+                          href="#Code-specifics"
+                          >¶</a
+                        >
+                      </h3>
+                      <ul>
+                        <li>
+                          Runtime measurement = only measured time-to-land full
+                          arrow table in memory (no deserialization into
+                          python/rust types)
+                        </li>
+                        <li>
+                          Used delta-rs lib for python, which uses apache
+                          datafusion (rust lib) under the hood as the query
+                          engine
+                          <ul>
+                            <li>
+                              also tested a naive rust implementation just using
+                              datafusion to see impact (if any) of python
+                              runtime
+                              <ul>
+                                <li>
+                                  spoiler: tuning async code to system specs
+                                  matters a lot for native code, whereas async
+                                  native code having to make concessions to
+                                  interface with python reduces runtime variance
+                                </li>
+                              </ul>
+                            </li>
+                          </ul>
+                        </li>
+                      </ul>
+                      <h3 id="TLDR(s)">
+                        TLDR(s)<a class="anchor-link" href="#TLDR(s)">¶</a>
+                      </h3>
+                      <ul>
+                        <li>
+                          Row group size matters most for reducing runtimes
+                        </li>
+                        <li>
+                          Network is great equalizer -&gt; the performance of
+                          the running code doesn't effect runtime variance as
+                          heavily as s3 bandwidth
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </section>
+          <section>
+            <section>
+              <div
                 class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs"
                 id="cell-id=4694718d-6b01-4505-8054-ae76318182a9"
               >
@@ -7697,7 +7766,7 @@ all of MD as it is not optimized for dense, information rich UIs.
                   ></div>
                   <div class="jp-InputArea jp-Cell-inputArea">
                     <div class="jp-InputPrompt jp-InputArea-prompt">
-                      In [3]:
+                      In [2]:
                     </div>
                     <div
                       class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor"
@@ -7748,7 +7817,7 @@ all of MD as it is not optimized for dense, information rich UIs.
                   ></div>
                   <div class="jp-InputArea jp-Cell-inputArea">
                     <div class="jp-InputPrompt jp-InputArea-prompt">
-                      In [4]:
+                      In [3]:
                     </div>
                     <div
                       class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor"
@@ -7788,7 +7857,7 @@ all of MD as it is not optimized for dense, information rich UIs.
                   ></div>
                   <div class="jp-InputArea jp-Cell-inputArea">
                     <div class="jp-InputPrompt jp-InputArea-prompt">
-                      In [5]:
+                      In [4]:
                     </div>
                     <div
                       class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor"
@@ -7823,7 +7892,7 @@ all of MD as it is not optimized for dense, information rich UIs.
                   ></div>
                   <div class="jp-InputArea jp-Cell-inputArea">
                     <div class="jp-InputPrompt jp-InputArea-prompt">
-                      In [6]:
+                      In [5]:
                     </div>
                     <div
                       class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor"
@@ -7848,7 +7917,7 @@ all of MD as it is not optimized for dense, information rich UIs.
                       class="jp-OutputArea-child jp-OutputArea-executeResult"
                     >
                       <div class="jp-OutputPrompt jp-OutputArea-prompt">
-                        Out[6]:
+                        Out[5]:
                       </div>
                       <div
                         class="jp-RenderedImage jp-OutputArea-output jp-OutputArea-executeResult"
@@ -7876,7 +7945,7 @@ all of MD as it is not optimized for dense, information rich UIs.
                   ></div>
                   <div class="jp-InputArea jp-Cell-inputArea">
                     <div class="jp-InputPrompt jp-InputArea-prompt">
-                      In [7]:
+                      In [6]:
                     </div>
                     <div
                       class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor"
@@ -7901,7 +7970,7 @@ all of MD as it is not optimized for dense, information rich UIs.
                       class="jp-OutputArea-child jp-OutputArea-executeResult"
                     >
                       <div class="jp-OutputPrompt jp-OutputArea-prompt">
-                        Out[7]:
+                        Out[6]:
                       </div>
                       <div
                         class="jp-RenderedImage jp-OutputArea-output jp-OutputArea-executeResult"
@@ -7931,7 +8000,7 @@ all of MD as it is not optimized for dense, information rich UIs.
                   ></div>
                   <div class="jp-InputArea jp-Cell-inputArea">
                     <div class="jp-InputPrompt jp-InputArea-prompt">
-                      In [8]:
+                      In [7]:
                     </div>
                     <div
                       class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor"
@@ -7956,7 +8025,7 @@ all of MD as it is not optimized for dense, information rich UIs.
                       class="jp-OutputArea-child jp-OutputArea-executeResult"
                     >
                       <div class="jp-OutputPrompt jp-OutputArea-prompt">
-                        Out[8]:
+                        Out[7]:
                       </div>
                       <div
                         class="jp-RenderedImage jp-OutputArea-output jp-OutputArea-executeResult"
@@ -7984,7 +8053,7 @@ all of MD as it is not optimized for dense, information rich UIs.
                   ></div>
                   <div class="jp-InputArea jp-Cell-inputArea">
                     <div class="jp-InputPrompt jp-InputArea-prompt">
-                      In [9]:
+                      In [8]:
                     </div>
                     <div
                       class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor"
@@ -8009,7 +8078,7 @@ all of MD as it is not optimized for dense, information rich UIs.
                       class="jp-OutputArea-child jp-OutputArea-executeResult"
                     >
                       <div class="jp-OutputPrompt jp-OutputArea-prompt">
-                        Out[9]:
+                        Out[8]:
                       </div>
                       <div
                         class="jp-RenderedImage jp-OutputArea-output jp-OutputArea-executeResult"
@@ -8039,7 +8108,7 @@ all of MD as it is not optimized for dense, information rich UIs.
                   ></div>
                   <div class="jp-InputArea jp-Cell-inputArea">
                     <div class="jp-InputPrompt jp-InputArea-prompt">
-                      In [10]:
+                      In [9]:
                     </div>
                     <div
                       class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor"
@@ -8064,7 +8133,7 @@ all of MD as it is not optimized for dense, information rich UIs.
                       class="jp-OutputArea-child jp-OutputArea-executeResult"
                     >
                       <div class="jp-OutputPrompt jp-OutputArea-prompt">
-                        Out[10]:
+                        Out[9]:
                       </div>
                       <div
                         class="jp-RenderedImage jp-OutputArea-output jp-OutputArea-executeResult"
@@ -8092,7 +8161,7 @@ all of MD as it is not optimized for dense, information rich UIs.
                   ></div>
                   <div class="jp-InputArea jp-Cell-inputArea">
                     <div class="jp-InputPrompt jp-InputArea-prompt">
-                      In [11]:
+                      In [10]:
                     </div>
                     <div
                       class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor"
@@ -8117,7 +8186,7 @@ all of MD as it is not optimized for dense, information rich UIs.
                       class="jp-OutputArea-child jp-OutputArea-executeResult"
                     >
                       <div class="jp-OutputPrompt jp-OutputArea-prompt">
-                        Out[11]:
+                        Out[10]:
                       </div>
                       <div
                         class="jp-RenderedImage jp-OutputArea-output jp-OutputArea-executeResult"
@@ -8147,7 +8216,7 @@ all of MD as it is not optimized for dense, information rich UIs.
                   ></div>
                   <div class="jp-InputArea jp-Cell-inputArea">
                     <div class="jp-InputPrompt jp-InputArea-prompt">
-                      In [17]:
+                      In [11]:
                     </div>
                     <div
                       class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor"
@@ -8172,7 +8241,7 @@ all of MD as it is not optimized for dense, information rich UIs.
                       class="jp-OutputArea-child jp-OutputArea-executeResult"
                     >
                       <div class="jp-OutputPrompt jp-OutputArea-prompt">
-                        Out[17]:
+                        Out[11]:
                       </div>
                       <div
                         class="jp-RenderedImage jp-OutputArea-output jp-OutputArea-executeResult"
@@ -8200,7 +8269,7 @@ all of MD as it is not optimized for dense, information rich UIs.
                   ></div>
                   <div class="jp-InputArea jp-Cell-inputArea">
                     <div class="jp-InputPrompt jp-InputArea-prompt">
-                      In [18]:
+                      In [12]:
                     </div>
                     <div
                       class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor"
@@ -8225,7 +8294,7 @@ all of MD as it is not optimized for dense, information rich UIs.
                       class="jp-OutputArea-child jp-OutputArea-executeResult"
                     >
                       <div class="jp-OutputPrompt jp-OutputArea-prompt">
-                        Out[18]:
+                        Out[12]:
                       </div>
                       <div
                         class="jp-RenderedImage jp-OutputArea-output jp-OutputArea-executeResult"
@@ -8255,7 +8324,7 @@ all of MD as it is not optimized for dense, information rich UIs.
                   ></div>
                   <div class="jp-InputArea jp-Cell-inputArea">
                     <div class="jp-InputPrompt jp-InputArea-prompt">
-                      In [19]:
+                      In [13]:
                     </div>
                     <div
                       class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor"
@@ -8280,7 +8349,7 @@ all of MD as it is not optimized for dense, information rich UIs.
                       class="jp-OutputArea-child jp-OutputArea-executeResult"
                     >
                       <div class="jp-OutputPrompt jp-OutputArea-prompt">
-                        Out[19]:
+                        Out[13]:
                       </div>
                       <div
                         class="jp-RenderedImage jp-OutputArea-output jp-OutputArea-executeResult"
@@ -8308,7 +8377,7 @@ all of MD as it is not optimized for dense, information rich UIs.
                   ></div>
                   <div class="jp-InputArea jp-Cell-inputArea">
                     <div class="jp-InputPrompt jp-InputArea-prompt">
-                      In [21]:
+                      In [14]:
                     </div>
                     <div
                       class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor"
@@ -8333,7 +8402,7 @@ all of MD as it is not optimized for dense, information rich UIs.
                       class="jp-OutputArea-child jp-OutputArea-executeResult"
                     >
                       <div class="jp-OutputPrompt jp-OutputArea-prompt">
-                        Out[21]:
+                        Out[14]:
                       </div>
                       <div
                         class="jp-RenderedImage jp-OutputArea-output jp-OutputArea-executeResult"
@@ -8361,7 +8430,7 @@ all of MD as it is not optimized for dense, information rich UIs.
                   ></div>
                   <div class="jp-InputArea jp-Cell-inputArea">
                     <div class="jp-InputPrompt jp-InputArea-prompt">
-                      In [20]:
+                      In [15]:
                     </div>
                     <div
                       class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor"
@@ -8386,7 +8455,7 @@ all of MD as it is not optimized for dense, information rich UIs.
                       class="jp-OutputArea-child jp-OutputArea-executeResult"
                     >
                       <div class="jp-OutputPrompt jp-OutputArea-prompt">
-                        Out[20]:
+                        Out[15]:
                       </div>
                       <div
                         class="jp-RenderedImage jp-OutputArea-output jp-OutputArea-executeResult"
